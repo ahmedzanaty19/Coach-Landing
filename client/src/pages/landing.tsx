@@ -1,20 +1,26 @@
 import { Card } from "@/components/ui/card";
-import { Headphones, FileText, ExternalLink } from "lucide-react";
+import { Headphones, FileText, ExternalLink, Play } from "lucide-react";
 
-function YouTubeEmbed({ videoId, title }: { videoId: string; title: string }) {
+function YouTubeEmbed({ videoId, title, index }: { videoId: string; title: string; index: number }) {
   return (
-    <Card className="overflow-hidden rounded-2xl" data-testid={`video-${videoId}`}>
-      <div className="aspect-video w-full">
-        <iframe
-          src={`https://www.youtube.com/embed/${videoId}`}
-          title={title}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowFullScreen
-          loading="lazy"
-          className="h-full w-full border-0"
-        />
+    <div className="animate-fade-in-up opacity-0" style={{ animationDelay: `${index * 0.15}s` }}>
+      <Card className="overflow-hidden rounded-2xl avoid-break" data-testid={`video-${videoId}`}>
+        <div className="aspect-video w-full">
+          <iframe
+            src={`https://www.youtube.com/embed/${videoId}`}
+            title={title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            loading="lazy"
+            className="h-full w-full border-0"
+          />
+        </div>
+      </Card>
+      <div className="hidden print:flex items-center gap-2 mt-2 text-muted-foreground">
+        <Play className="w-4 h-4" />
+        <span>https://youtu.be/{videoId}</span>
       </div>
-    </Card>
+    </div>
   );
 }
 
@@ -24,22 +30,25 @@ function ResourceLink({
   title,
   description,
   testId,
+  animationDelay,
 }: {
   href: string;
   icon: typeof Headphones;
   title: string;
   description: string;
   testId: string;
+  animationDelay: number;
 }) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="block"
+      className="block animate-fade-in-up opacity-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+      style={{ animationDelay: `${animationDelay}s` }}
       data-testid={testId}
     >
-      <Card className="p-6 md:p-8 rounded-xl transition-all duration-300 hover-elevate active-elevate-2 cursor-pointer group">
+      <Card className="p-6 md:p-8 rounded-xl transition-all duration-300 hover-elevate active-elevate-2 cursor-pointer group avoid-break">
         <div className="flex items-center gap-4">
           <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
             <Icon className="w-6 h-6 text-primary" />
@@ -67,7 +76,7 @@ export default function Landing() {
   return (
     <div className="min-h-screen bg-background">
       <div className="max-w-4xl mx-auto px-4 md:px-8 lg:px-16 py-12 md:py-16">
-        <header className="text-center py-16 md:py-20 mb-12 md:mb-16">
+        <header className="text-center py-16 md:py-20 mb-12 md:mb-16 animate-fade-in-up">
           <div className="relative">
             <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent rounded-3xl -z-10" />
             <h1
@@ -84,10 +93,14 @@ export default function Landing() {
             <div className="space-y-12 md:space-y-16">
               {videos.map((video, index) => (
                 <div key={video.id}>
-                  <p className="text-lg md:text-xl font-semibold text-foreground mb-4" data-testid={`text-video-label-${index + 1}`}>
+                  <p 
+                    className="text-lg md:text-xl font-semibold text-foreground mb-4 animate-fade-in-up opacity-0" 
+                    style={{ animationDelay: `${index * 0.15}s` }}
+                    data-testid={`text-video-label-${index + 1}`}
+                  >
                     الفيديو {index + 1 === 1 ? "الأول" : index + 1 === 2 ? "الثاني" : "الثالث"}
                   </p>
-                  <YouTubeEmbed videoId={video.id} title={video.title} />
+                  <YouTubeEmbed videoId={video.id} title={video.title} index={index} />
                 </div>
               ))}
             </div>
@@ -100,6 +113,7 @@ export default function Landing() {
               title="الملف الصوتي"
               description="استمع إلى المحتوى الصوتي المرفق"
               testId="link-audio"
+              animationDelay={0.5}
             />
 
             <ResourceLink
@@ -108,6 +122,7 @@ export default function Landing() {
               title="ملف العرض التقديمي"
               description="اطلع على العرض التقديمي الخاص بورشة العمل"
               testId="link-presentation"
+              animationDelay={0.65}
             />
           </section>
         </main>
