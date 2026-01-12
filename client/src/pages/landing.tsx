@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { Headphones, FileText, ExternalLink, Play } from "lucide-react";
+import { Headphones, FileText, ExternalLink, Play, Image } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 
 function YouTubeEmbed({ videoId, title, index }: { videoId: string; title: string; index: number }) {
@@ -67,6 +67,49 @@ function ResourceLink({
   );
 }
 
+function AudioPlayerCard({
+  src,
+  title,
+  description,
+  animationDelay,
+}: {
+  src: string;
+  title: string;
+  description: string;
+  animationDelay: number;
+}) {
+  return (
+    <div
+      className="block animate-fade-in-up opacity-0 rounded-2xl"
+      style={{ animationDelay: `${animationDelay}s` }}
+    >
+      <Card className="p-8 md:p-10 rounded-2xl bg-card/50 border-border/50 shadow-sm">
+        <div className="flex items-center gap-5">
+          <div className="flex-shrink-0 w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center">
+            <Headphones className="w-7 h-7 text-primary" />
+          </div>
+
+          <div className="flex-1 min-w-0">
+            <h3 className="text-xl font-semibold text-foreground mb-2">{title}</h3>
+            <p className="text-muted-foreground text-base mb-4">{description}</p>
+
+            {}
+            <audio controls className="w-full" key={src}>
+              <source src={src} type="audio/mpeg" />
+              المتصفح لا يدعم تشغيل الملفات الصوتية.
+            </audio>
+          </div>
+
+          <div className="flex-shrink-0">
+            <Play className="w-6 h-6 text-muted-foreground" />
+          </div>
+        </div>
+      </Card>
+    </div>
+  );
+}
+
+
 function SectionDivider() {
   return (
     <div className="flex items-center justify-center py-8 md:py-12">
@@ -82,6 +125,8 @@ export default function Landing() {
     { id: "bBDqFTqLmdA", title: "الفيديو الأول" },
     { id: "8l7MIrQulog", title: "الفيديو الثاني" },
     { id: "imtxbMP7dVE", title: "الفيديو الثالث" },
+    { id: "EPDZuIMaW-g", title: "الفيديو الرابع" },
+    { id: "GgWA09UIabA", title: "الفيديو الخامس" },
   ];
 
   return (
@@ -95,7 +140,9 @@ export default function Landing() {
               style={{ lineHeight: '2.1' }}
               data-testid="text-intro"
             >
-              التمهيد لمشاركة الماستر كوتش عبدالكريم الخليفي، في ورشة العمل ثلاثية حتمية التغيير؛ الكوتشنج، الذكاء الاصطناعي والابتكار أثناء انعقاد المنتدى العربي الخامس للكوتشنج في جامعة الملك سعود بالرياض في الفترة من 15-17 يناير 2026
+              التمهيد لمشاركة الماستر كوتش عبدالكريم الخليفي، في ورشة العمل "ثلاثية التغيير الحتمي" أثناء انعقاد المنتدى العربي الخامس للكوتشنج في جامعة الملك سعود بالرياض في الفترة
+<br />
+             من 15 - 17 يناير 2026
             </h1>
           </div>
         </header>
@@ -110,7 +157,7 @@ export default function Landing() {
                     style={{ animationDelay: `${index * 0.15}s`, lineHeight: '1.9' }}
                     data-testid={`text-video-label-${index + 1}`}
                   >
-                    الفيديو {index + 1 === 1 ? "الأول" : index + 1 === 2 ? "الثاني" : "الثالث"}
+                    الفيديو {index + 1 === 1 ? "الأول" : index + 1 === 2 ? "الثاني" : index + 1 === 3 ? "الثالث" : index + 1 === 4 ? "الرابع" : "الخامس"}
                   </p>
                   <YouTubeEmbed videoId={video.id} title={video.title} index={index} />
                   {index < videos.length - 1 && (
@@ -133,23 +180,48 @@ export default function Landing() {
               الموارد والملفات
             </h2>
             
-            <ResourceLink
-              href="https://drive.google.com/file/d/10Q72zx3qDDummeUzHxM8Ct6Pl_awc4_d/view?usp=sharing"
-              icon={Headphones}
-              title="الملف الصوتي"
-              description="استمع إلى المحتوى الصوتي المرفق"
-              testId="link-audio"
+            <AudioPlayerCard
+              src="/audio/audio2.mp3"
+              title="صراع الكوتش ضد الآلة بلغة الألوان"
+              description="استمع إلى الملف الصوتي"
               animationDelay={0.5}
             />
+
+            <AudioPlayerCard
+              src="/audio/audio1.mp3"
+              title="هندسة الوعي سايس_55 بين المنطق والطاقة"
+              description="استمع إلى الملف الصوتي"
+              animationDelay={0.55}
+            />
+            
 
             <ResourceLink
               href="https://drive.google.com/drive/folders/1tkjogmU7iKazvxKIX_Z6D1wylylBrpiu?usp=sharing"
               icon={FileText}
-              title="ملف العرض التقديمي"
-              description="اطلع على العرض التقديمي الخاص بورشة العمل"
+              title="المنتدى العربي للكوتشنج"
+              description=""
               testId="link-presentation"
               animationDelay={0.65}
             />
+
+            <ResourceLink
+              href="https://drive.google.com/file/d/1eP8KMtdJko2T0moc-ZXZ4ruy2eFDR3ft/view?usp=drive_link"
+              icon={FileText}
+              title="نموذج العميل بين الشخصيات"
+              description=""
+              testId="link-presentation"
+              animationDelay={0.65}
+            />
+
+            <ResourceLink
+              href="https://drive.google.com/file/d/1xnxTxwycGRAvyqoTvOHnFX6REN_97Gd0/view?usp=drive_link"
+              icon={Image}
+              title="المنظومات الثلاث"
+              description=""
+              testId="link-presentation"
+              animationDelay={0.65}
+            />
+            
           </section>
         </main>
         
